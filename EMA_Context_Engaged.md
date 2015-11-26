@@ -1,14 +1,3 @@
-## Questions/Notes
-
-* If someone does an EMA, it's possible to not have an entry in this table
-* Andy: If they get planning, they'll have a record here. But is this if they get planning and _do_ planning?
-* If they've done planning, there is almost always an entry here.
-* If they engage, that almost always implies they did the whole thing.
-* We need to fill in planning status for people who never responded. If we can safely assume they never saw their planning status, we can just regenerate it. We have no way of checking it.
-* For the scenario in which there's some interaction with the EMA and there's no response, can we buy what Andy's saying and not worry about it?
-* Time zone issue is a problem for EMA data: people can schedule EMA very late at night and go into the next day.
-* If phone is off/not connected to server, participant is unavailable
-
 Attribute | Possible Values | Description
 --- | --- | ---
 contextID | String | References a row in EMA_Context_Notified
