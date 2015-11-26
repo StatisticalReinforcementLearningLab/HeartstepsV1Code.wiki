@@ -3,7 +3,7 @@ Attribute | Possible Values | Description
 decisionID | String | Key.
 userID | String (email address) | Unique identifier for user.
 calendar | String ("free" or "busy") | The user's calendar busyness. The value is determined by looking at the user's entire specified calendar accounts schedule between the message decision randomization and 60 minutes later from then.
-time_stamp | DateTime (yyyy-mm-dd HH:mm:ss) | The time at which the message randomization is sent back to the phone. (NJS: Time of randomization in local time)
+time_stamp | DateTime (yyyy-mm-dd HH:mm:ss) | The local time at which the message randomization is sent back to the phone.
 day_Of_Week | Mon, Tues, Wed, Thurs, Fri, Sat, Sun | Server computed based on time_stamp.
 city | String | The city computed from "gps_coordinate". Server computes this value.
 recognized_activity | STILL, ON_BICYCLE, WALKING, RUNNING, ON_FOOT, IN_VEHICLE, UNKNOWN | Based on Google Activity Recognition on Android device. The recorded value is the activity with the highest sum of "confidence number" over 90 second operations.
@@ -24,4 +24,5 @@ temperature | Double | In degress Celsius. Server computes this value based on g
 returned_message | String | The message that the user sees on the Android device. If notify is "False", then the returned_message is "do_not_notify".
 snooze_status | "true" or "false" | True if snoozed, false if not snoozed.
 time_slot | "morning", "lunch", "afternoon", "evening", "dinner" | The time slot of this message decision randomization.
+valid | "true", "false" | If true, then the recognized_activity is valid. If false, then the recognized_activity value is "N/A".
 windspeed | Double | In miles per hour. Server computes this value based on gps_coordinate.
