@@ -1,7 +1,12 @@
-Welcome to the heartstepsdata wiki!
+# Detailed instructions to get started with the data
 
-This wiki contains detailed, codebook-style descriptions of data tables used in constructing workspaces for summarizing and analyzing data from the HeartSteps Pilot Study.
+1. [Mounting M+Box](Mouting-mbox)
+2. [Exporting data](Exporting-data)
+3. [Preparing data for analysis](Preparing-data-for-analysis)
+4. [Running the data summary](Running-the-data-summary)
+5. [Running data analysis](Running-data-analysis)
 
-There are two main classes of tables:
-- [CSV data tables](CSV-data-tables): Tables exported from Google App Engine and supplied to [workspace.csv.R](workspace.csv.R) for initial cleaning.
-- [Analysis data tables](Analysis-data-tables): Tables constructed for use in summarizing the data, particularly for [summary.R](summary.R)
+# Data documentation
+
+- [CSV files](CSV-files): Source data files
+- [Analysis data frames](Analysis-data-frames): R data frames contained in the R workspace file analysis.RData.
