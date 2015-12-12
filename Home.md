@@ -1,6 +1,6 @@
 Detailed instructions to get started with the data
 
-1. [Mounting M+Box](Mouting-box)
+1. [Mounting M+Box](Mouting-Box)
 2. [Exporting data](Exporting-data)
 3. [Preparing data for analysis](Preparing-data-for-analysis)
 4. [Running the data summary](Running-the-data-summary)
@@ -9,4 +9,4 @@ Detailed instructions to get started with the data
 Data documentation
 
 - [CSV files](CSV-files): Source data files
-- [Analysis data frames](Analysis-data-frames): R data frames contained in the R workspace file analysis.RData.
+- [Analysis data frames](Analysis-data-frames): R data frames contained in the R workspace file analysis.RData
