@@ -3,7 +3,7 @@ Connect to M+Box via [WebDAV](http://community.box.com/t5/Managing-Your-Content/
 1. From your [M+Box account settings](https://umich.app.box.com/settings/account), set up an external password. You will use this password and your primary M+Box email address (also found in settings) as the credentials to mount M+Box content.
 2. Follow the system-specific instructions below.
 
-# Mac
+Mac
 
 - Go to **Finder**, **Go**, **Connect to Server**.
 - Enter the server address `https://dav.box.com/dav`.
@@ -12,7 +12,7 @@ Connect to M+Box via [WebDAV](http://community.box.com/t5/Managing-Your-Content/
 
 The mount point for your M+Box account's root folder should be `/Volumes/dav`.
 
-# Windows
+Windows
 
 - Access the Map Network Drive menu, using the instructions for your Windows version.
   - Windows 8+: Open File Explorer, from either the Start Menu (Windows 10) or the Taskbar. Click **This PC** (this will likely be listed in **Frequent Folders**, but if not, find it in the sidebar). Click **Map Network Drive** in the ribbon at the top of the window. If you do not see this, click the **Computer** tab next to the blue File button.
@@ -24,7 +24,7 @@ The mount point for your M+Box account's root folder should be `/Volumes/dav`.
 
 You may need to close and reopen File Explorer for the new drive to appear.
 
-# Ubuntu
+Ubuntu
 
 - Install the WebDAV client [davfs2](http://savannah.nongnu.org/projects/davfs2) and create a mount point called `mbox` in your home directory with the following terminal commands. Here `USER` should be replaced with your own system login name.
 ```shell
