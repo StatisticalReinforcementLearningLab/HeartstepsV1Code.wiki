@@ -1,4 +1,4 @@
-Ensure your system has [M+Box mounted](Mounting-mbox). From the command line, navigate to your local copy of this repository. Run the following:
+Ensure your system has [M+Box mounted](Mounting-m+box). From the command line, navigate to your local copy of this repository. Run the following:
 ```shell
 R CMD BATCH --vanilla workspace.csv.R
 R CMD BATCH --vanilla workspace.analysis.R
