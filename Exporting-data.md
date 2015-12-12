@@ -1,10 +1,10 @@
 Application data are exported either manually through a web browser interface or via the export scripts in this repository. Data recorded by hand, such as message tags and intake/exit interviews, are exported manually by saving the corresponding file in CSV format. For this task, be sure to set your Excel locale to US English.
 
-# Jawbone and Google Fit
+#### Jawbone and Google Fit
 
 Download using the browser interface at <http://jitai-api.appspot.com>. Server errors tend to occur when downloading large files, so the data should be downloaded month by month.
 
-# HeartSteps
+#### HeartSteps
 
 Ensure your system has [M+Box mounted](#mounting-mbox) and the following software installed.
 
