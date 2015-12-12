@@ -2,7 +2,7 @@
 
 2. From the command line, navigate to your local copy of the heartstepsdata git repository.
 
-3. Run the following:
+3. Run the following command:
 ```shell
 R CMD BATCH --vanilla workspace.csv.R
 R CMD BATCH --vanilla workspace.analysis.R

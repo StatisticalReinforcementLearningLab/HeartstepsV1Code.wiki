@@ -1,6 +1,8 @@
-1. From the command line, navigate to your local copy of the heartstepsdata git repository.
+1. Ensure your system has [M+Box mounted](Mounting-box).
 
-2. Run:
+2. From the command line, navigate to your local copy of the heartstepsdata git repository.
+
+3. Run the following command:
 ```shell
 Rscript --vanilla summary.R
 ```
@@ -8,3 +10,4 @@ This will generate the summary document (summary.pdf) and all associated auxilia
 ```shell
 Rscript --vanilla summary.R delete-local
 ```
+This will also upload the R output files workspace.csv.Rout and workspace.analysis.Rout to M+Box and delete local copies, if they exist.
