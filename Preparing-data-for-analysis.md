@@ -1,4 +1,8 @@
-Ensure your system has [M+Box mounted](Mounting-m+box). From the command line, navigate to your local copy of this repository. Run the following:
+1. Ensure your system has [M+Box mounted](Mounting-box).
+
+2. From the command line, navigate to your local copy of the heartstepsdata git repository.
+
+3. Run the following:
 ```shell
 R CMD BATCH --vanilla workspace.csv.R
 R CMD BATCH --vanilla workspace.analysis.R
