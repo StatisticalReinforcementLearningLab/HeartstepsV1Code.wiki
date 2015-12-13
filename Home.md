@@ -1,6 +1,6 @@
 Detailed instructions to get started with the data
 
-1. [Mounting M+Box](Mouting-Box)
+1. [Mounting M+Box](Mouting-box)
 2. [Exporting data](Exporting-data)
 3. [Preparing data for analysis](Preparing-data-for-analysis)
 4. [Running the data summary](Running-the-data-summary)
