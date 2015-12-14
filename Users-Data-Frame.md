@@ -69,9 +69,6 @@ sidewalkhome|1=strongly disagree, 2=somewhat disagree, 3=somewhat agree, 4=stron
 canbike|1=strongly disagree, 2=somewhat disagree, 3=somewhat agree, 4=strongly agree; 77=don't know/not sure; 88=does not apply to my neighborhood|"rating of participant's agreement with the statement ""there are facilities to bicycle in or near my neighborhood, such as special lanes, separate paths and trails, and shared use paths for cyclists and pedestrians"""
 recfacilities|1=strongly disagree, 2=somewhat disagree, 3=somewhat agree, 4=strongly agree; 77=don't know/not sure|"rating of participant's agreement with the statement ""my neighborhood has several free or low cost recreation facilities, such as parks, walking trials, bike paths, recreation centers, playgrounds, public swimming pools, etc."""
 unsafenight|1=strongly disagree, 2=somewhat disagree, 3=somewhat agree, 4=strongly agree; 77=don't know/not sure|"rating of participant's agreement with the statement ""the crime rate in my neighborhood makes it unsafe to go on walks at night"""
-Exit Survey||
-Attribute|Possible Values|Description
-id|heartsteps.test##|unique participant identifier
 exitdate|mm/dd/yyyy|date of exit interview
 exittime||
 stairs|from 1 (never) to 5 (always)|"rating of how likely the participant thinks he or she is to ""use the stairs instead of the elevator"" (post-study)"
