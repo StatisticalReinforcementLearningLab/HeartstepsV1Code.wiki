@@ -1,3 +1,10 @@
+The `users` data frame contains one entry for each participant and 121 variables. The variables in the data frame are logically grouped. The tables below present these variables in the order in which they appear in the data frame, but split into categories.
+
+## Categories
+* [Intake and Exit Times](#intake-and-exit-times)
+* [Demographic Information](#demographic-information)
+
+### Intake and Exit Times
 Attribute | Possible Values | Description | Source | R Data Type
 --- | --- | --- | --- | ---
 user |Integer 1-44 | Unique participant identifier |
@@ -6,6 +13,10 @@ intake.utime | yyyy-mm-dd hh:mm:ss GMT" | Time of first selection of notificatio
 intake.tz | Etc/GMT-* | Timezone in which intake was conducted, represented as difference from GMT | User_Decision_Times | character
 intake.gmtoff | |Offset to convert from GMT to local timezone, in seconds | User_Decision_Times | numeric
 intake.hour | Integer 0-23 | Hour of first selection of notification times (in 24hr time) | User_Decision_Times | numeric
+
+### Demographic Information
+Attribute | Possible Values | Description
+--- | --- | ---
 age||age in years
 gender|0=male, 1=female, 2=transgender|
 marital|1=single, 2=married, 3=divorced/widowed/separated, 4=domestic partnership, 5=other|marital status
