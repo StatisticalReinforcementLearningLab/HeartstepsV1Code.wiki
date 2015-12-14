@@ -1,12 +1,14 @@
 The `users` data frame contains one entry for each participant and 121 variables. The variables in the data frame are logically grouped. The tables below present these variables in the order in which they appear in the data frame, but split into categories.
 
-_Caution: This page is not yet complete._
+_This page is not yet complete._
 
-## Categories
+## Variable Categories
 * [Intake and Exit Times](#intake-and-exit-times)
 * [Demographic Information](#demographic-information)
 * [Intake Survey Responses](#intake-survey-responses)
 * [Exit Survey Responses](#exit-survey-responses)
+
+---
 
 ### Intake and Exit Times
 Times of intake and exit are inferred from time of first selection of notification times and time of last notification, respectively. This is currently a stopgap until scheduled interview times are added to the data.
@@ -40,6 +42,8 @@ edu||highest level of education completed
 vacation|0=no, 1=yes, 2=not sure|does the participant anticipate taking a vacation or going out of town for more than two days at a time during the next six weeks?
 
 ### Intake Survey Responses
+Attribute | Possible Values | Description
+--- | --- | ---
 screentime|1=30x/day, 2=10-30x/day, 3=5-9x/day, 4=3-4x/day, 5=1-2x/day, 6= < 1x/day | how often does the participant turn on the screen of his or her mobile phone on a typical day for any reason (check time, send a message, consult calendar, etc)?
 sms|1=yes, 2=no|on a typical day, does participant use mobile phone for text messaging/SMS?
 messaging|1=yes, 2=no|on a typical day, does participant use mobile phone for other messaging applications?
