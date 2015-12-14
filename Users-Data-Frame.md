@@ -1,11 +1,17 @@
 The `users` data frame contains one entry for each participant and 121 variables. The variables in the data frame are logically grouped. The tables below present these variables in the order in which they appear in the data frame, but split into categories.
 
+_Caution: This page is not yet complete._
+
 ## Categories
 * [Intake and Exit Times](#intake-and-exit-times)
 * [Demographic Information](#demographic-information)
+* [Intake Survey Responses](#intake-survey-responses)
+* [Exit Survey Responses](#exit-survey-responses)
 
 ### Intake and Exit Times
-Attribute | Possible Values | Description | Source | R Data Type
+Times of intake and exit are inferred from time of first selection of notification times and time of last notification, respectively. This is currently a stopgap until scheduled interview times are added to the data.
+
+Attribute | Possible Values | Description | [Source](CSV-files) | R Data Type
 --- | --- | --- | --- | ---
 user |Integer 1-44 | Unique participant identifier |
 intake.date | yyyy-mm-dd | Date of participant intake interview | Survey_Intake | Date
@@ -13,6 +19,9 @@ intake.utime | yyyy-mm-dd hh:mm:ss GMT" | Time of first selection of notificatio
 intake.tz | Etc/GMT-* | Timezone in which intake was conducted, represented as difference from GMT | User_Decision_Times | character
 intake.gmtoff | |Offset to convert from GMT to local timezone, in seconds | User_Decision_Times | numeric
 intake.hour | Integer 0-23 | Hour of first selection of notification times (in 24hr time) | User_Decision_Times | numeric
+intake.min | Integer 0-59 | Minute of first selection of notification times | User_Decision_Times | numeric
+intake.slot | Integer 0-6 | Index of most recently elapsed decision timeslot: 0 = between midnight and morning, 1 = between morning and lunch, ..., 6 = between ema and midnight | workspace.csv.R | integer
+last.date
 
 ### Demographic Information
 Attribute | Possible Values | Description
@@ -29,7 +38,9 @@ childhome||number of children living in participant's home
 occupation|String|occupation
 edu||highest level of education completed
 vacation|0=no, 1=yes, 2=not sure|does the participant anticipate taking a vacation or going out of town for more than two days at a time during the next six weeks?
-screentime|1=30x/day, 2=10-30x/day, 3=5-9x/day, 4=3-4x/day, 5=1-2x/day, 6= <1x/day|how often does the participant turn on the screen of his or her mobile phone on a typical day for any reason (check time, send a message, consult calendar, etc)?
+
+### Intake Survey Responses
+screentime|1=30x/day, 2=10-30x/day, 3=5-9x/day, 4=3-4x/day, 5=1-2x/day, 6= < 1x/day | how often does the participant turn on the screen of his or her mobile phone on a typical day for any reason (check time, send a message, consult calendar, etc)?
 sms|1=yes, 2=no|on a typical day, does participant use mobile phone for text messaging/SMS?
 messaging|1=yes, 2=no|on a typical day, does participant use mobile phone for other messaging applications?
 call|1=yes, 2=no|on a typical day, does participant use mobile phone for voice calls?
@@ -82,6 +93,10 @@ sidewalkhome|1=strongly disagree, 2=somewhat disagree, 3=somewhat agree, 4=stron
 canbike|1=strongly disagree, 2=somewhat disagree, 3=somewhat agree, 4=strongly agree; 77=don't know/not sure; 88=does not apply to my neighborhood|"rating of participant's agreement with the statement ""there are facilities to bicycle in or near my neighborhood, such as special lanes, separate paths and trails, and shared use paths for cyclists and pedestrians"""
 recfacilities|1=strongly disagree, 2=somewhat disagree, 3=somewhat agree, 4=strongly agree; 77=don't know/not sure|"rating of participant's agreement with the statement ""my neighborhood has several free or low cost recreation facilities, such as parks, walking trials, bike paths, recreation centers, playgrounds, public swimming pools, etc."""
 unsafenight|1=strongly disagree, 2=somewhat disagree, 3=somewhat agree, 4=strongly agree; 77=don't know/not sure|"rating of participant's agreement with the statement ""the crime rate in my neighborhood makes it unsafe to go on walks at night"""
+
+### Exit Survey Responses
+Attribute | Possible Values | Description
+--- | --- | ---
 exitdate|mm/dd/yyyy|date of exit interview
 exittime||
 stairs|from 1 (never) to 5 (always)|"rating of how likely the participant thinks he or she is to ""use the stairs instead of the elevator"" (post-study)"
