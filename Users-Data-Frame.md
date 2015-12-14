@@ -1,8 +1,11 @@
-Attribute | Possible Values | Description
+Attribute | Possible Values | Description | Source | R Data Type
 --- | --- | ---
-id|heartsteps.test##|unique participant identifier
-startdate|mm/dd/yyyy|date of intake interview = start date of study
-starttime||
+user |Integer 1-44 | Unique participant identifier |
+intake.date | yyyy-mm-dd | Date of participant intake interview | Survey_Intake | Date
+intake.utime | yyyy-mm-dd hh:mm:ss GMT" | Time of first selection of notification times, in UTC | User_Decision_Times | POSIXct
+intake.tz | Etc/GMT-* | Timezone in which intake was conducted, represented as difference from GMT | User_Decision_Times | character
+intake.gmtoff | |Offset to convert from GMT to local timezone, in seconds | User_Decision_Times | numeric
+intake.hour | Integer 0-23 | Hour of first selection of notification times (in 24hr time) | User_Decision_Times | numeric
 age||age in years
 gender|0=male, 1=female, 2=transgender|
 marital|1=single, 2=married, 3=divorced/widowed/separated, 4=domestic partnership, 5=other|marital status
