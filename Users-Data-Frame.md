@@ -1,6 +1,5 @@
 Attribute | Possible Values | Description
 --- | --- | ---
-Intake Survey||
 Attribute|Possible Values|Description
 id|heartsteps.test##|unique participant identifier
 startdate|mm/dd/yyyy|date of intake interview = start date of study
