@@ -17,11 +17,11 @@ user |Integer 1-44 | Unique participant identifier |
 intake.date | yyyy-mm-dd | Date of participant intake interview | Survey_Intake | Date
 intake.utime | yyyy-mm-dd hh:mm:ss GMT" | Time of first selection of notification times, in UTC | User_Decision_Times | POSIXct
 intake.tz | Etc/GMT-* | Timezone in which intake was conducted, represented as difference from GMT | User_Decision_Times | character
-intake.gmtoff | |Offset to convert from GMT to local timezone, in seconds | User_Decision_Times | numeric
+intake.gmtoff | Integer | Offset to convert from GMT to local timezone, in seconds | User_Decision_Times | numeric
 intake.hour | Integer 0-23 | Hour of first selection of notification times (in 24hr time) | User_Decision_Times | numeric
 intake.min | Integer 0-59 | Minute of first selection of notification times | User_Decision_Times | numeric
 intake.slot | Integer 0-6 | Index of most recently elapsed decision timeslot: 0 = between midnight and morning, 1 = between morning and lunch, ..., 6 = between ema and midnight | workspace.csv.R | integer
-last.date
+last.date | yyyy-mm-dd | Date of last notification delivered | Momentary_Decision | Date
 
 ### Demographic Information
 Attribute | Possible Values | Description
