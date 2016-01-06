@@ -1,8 +1,8 @@
 Attribute | Possible Values | Description
 --- | --- | ---
-contextID | String | Key.
+contextID | String | **Unreliable** (Doesn't include all values found in other tables, different contextIDs assigned to same EMA). Key.
 userID | String (email address) | Unique identifier for user.
-ema_set_today | String (each ema tag separated by ",") | The exact order in which the user fills out the ema.
+ema_set_today | String (each ema tag separated by ",") | **Unreliable** (Race condition. Order should be inferred from [EMA_Response](EMA_Response), but is not entirely recoverable). The exact order of questions provided in the EMA.
 notified_time | DateTime (yyyy-mm-dd HH:mm:ss) | The date/time when this ema was notified to the user.
 gps_coordinate | String (latitude_longitude) | Location at the time when the ema was notified to the user.
 front_end_application | String | The Android package name of the application that the user was using when the ema was notified. If the screen was turned off (i.e. the user was not engaging with the phone), then "NA".
