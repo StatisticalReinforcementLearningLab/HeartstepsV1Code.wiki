@@ -2,12 +2,12 @@ Here we list all of the CSV files, for data from HeartSteps, Jawbone, Google Fit
 
 FIXME: These are only the HeartSteps datastore tables.
 
-Table | Description | Source
---- | --- | ---
+Table | Description | Source | Notes
+--- | --- | --- | ---
 BucketBookKeeping | Table of all buckets with unique combination of tags. | HeartSteps
-[EMA_Completed](EMA_Completed) | **Unreliable. Use for time zone only.** (Does not always agree with [EMA_Response](EMA_Response)). Contains information about whether and when an EMA was completed. | HeartSteps
+[EMA_Completed](EMA_Completed) | Contains information about whether and when an EMA was completed. | HeartSteps | **Unreliable. Use for time zone only.** (Does not always agree with [EMA_Response](EMA_Response)).
 [EMA_Context_Notified](EMA_Context_Notified) | Information about the user's context when the EMA notification is pushed, including current activity, location, weather, etc. | HeartSteps
-[EMA_Context_Engaged](EMA_Context_Engaged) | Whenever the user engages with the ema in the 1 hour window after the ema is notified at the user specified time, a unique row is created with an engaged_time, as well as many other data. Each row is related to another row in EMA_Context_Notified by contextID. There can be more than 1 row for the same contextID in EMA_Context_Engaged as the user is free to engage with the ema as many times as he/she would like. FIXME: What defines an engagement? Interaction with the EMA some specific time after notification? Interaction with the EMA after planning? Interaction with planning? Here "interaction" is viewing or additionally providing input? | HeartSteps
+[EMA_Context_Engaged](EMA_Context_Engaged) | Whenever the user engages with the ema in the 1 hour window after the ema is notified at the user specified time, a unique row is created with an engaged_time, as well as many other data. Each row is related to another row in EMA_Context_Notified by contextID. There can be more than 1 row for the same contextID in EMA_Context_Engaged as the user is free to engage with the ema as many times as he/she would like. | HeartSteps | FIXME: What defines an engagement? Interaction with the EMA some specific time after notification? Interaction with the EMA after planning? Interaction with planning? Here "interaction" is viewing or additionally providing input?
 [EMA_Response](EMA_Response) | Whenever the user engages with the ema in the 1-hour window after the ema is notified at the user specified time, a unique row is created with an engaged_time, as well as many other data. Each row is related to another row in EMA_Context_Notified by contextID. There can be more than 1 row for the same contextID in EMA_Context_Engaged as the user is free to engage with the ema as many times as he/she would like. | HeartSteps
 [Heartsteps_Usage_History](Heartsteps_Usage_History) | Whenever the user engages with the Heartsteps application, we send the usage history to the server. There are 4 main pages in Heartsteps where we capture the usage history. | HeartSteps
 MessageList | Table of all messages in the database. | HeartSteps
@@ -21,7 +21,7 @@ Motivational_Message | Table of all user-generated motivational messages in the 
 [User_Calendars](User_Calendars) | When the user updates his or her calendar accounts, we capture the updated value. | HeartSteps
 User_Data | Table of all users. | HeartSteps
 [User_Decision_Times](User_Decision_Times) | When the user updates his or her suggestion message decision randomization and ema time slots, we capture the updated value. | HeartSteps
-User_Last_Updated | When the phone communicates with the server, we update the last_updated time for the user. FIXME: Times here are pretty much all missing? | HeartSteps
+User_Last_Updated | When the phone communicates with the server, we update the last_updated time for the user.  | HeartSteps | FIXME: Times here are pretty much all missing?
 Valid_Jawbone_Email_Addresses | When the phone communicates with the server, we update the last_updated time for the user. | HeartSteps
 Valid_User_Email_Addresses | When the phone communicates with the server, we update the last_updated time for the user. | HeartSteps
 [Weather_History](Weather_History) | The server looks at all of the gps_coordinates received throughout the day and composes a list of unique cities. For the cities, the server fetches the high, morning and total precipitation for the day. | HeartSteps
