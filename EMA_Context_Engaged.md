@@ -1,6 +1,6 @@
-Attribute | Possible Values | Description
---- | --- | ---
-contextID | String | References a row in EMA_Context_Notified
+Attribute | Possible Values | Description | Notes
+--- | --- | --- | ---
+contextID | String | References a row in EMA_Context_Notified | **Unreliable.**
 userID | String (email address) | Unique identifier for user.
 engaged_time | DateTime (yyyy-mm-dd HH:mm:ss) | The date/time when the user engages with the ema.
 gps_coordinate | String (latitude_longitude) | Location at the time when the user engaged with the ema.
