@@ -1,6 +1,6 @@
-Attribute | Possible Values | Description
---- | --- | ---
-decisionID | String | Key.
+Attribute | Possible Values | Description | Notes
+--- | --- | --- | ---
+decisionID | String | Key. | **Unreliable**. Subject to race condition.
 userID | String (email address) | Unique identifier for user.
 calendar | String ("free" or "busy") | The user's calendar busyness. The value is determined by looking at the user's entire specified calendar accounts schedule between the message decision randomization and 60 minutes later from then.
 time_stamp | DateTime (yyyy-mm-dd HH:mm:ss) | The local time at which the message randomization is sent back to the phone.
