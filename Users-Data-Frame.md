@@ -16,7 +16,7 @@ Times of intake and exit are inferred from time of first selection of notificati
 Attribute | Possible Values | Description | [Source](CSV-files) | R Data Type
 --- | --- | --- | --- | ---
 user |Integer 1-44 | Unique participant identifier |
-intake.date | yyyy-mm-dd | Date of participant intake interview | Survey_Intake | Date
+intake.date | yyyy-mm-dd | Date participant began study, as determined by the first time he/she chose decision times. | [User_Decision_Times](User_Decision_Times) | Date
 intake.utime | yyyy-mm-dd hh:mm:ss GMT | Date and time of first selection of notification times, in UTC | User_Decision_Times | POSIXct
 intake.tz | Etc/GMT-* | Timezone in which intake was conducted, represented as difference in hours from GMT | User_Decision_Times | character
 intake.gmtoff | Integer | Offset to convert from GMT to local timezone, in seconds | User_Decision_Times | numeric
