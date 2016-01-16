@@ -1,27 +1,25 @@
-Here we list all of the CSV files, for data from HeartSteps, Jawbone, Google Fit and the intake/exit interviews. Tables that played a role in constructing the analysis data frames are documented further on individual wiki pages.
+Here we list all of the CSV files for data from HeartSteps, Jawbone, Google Fit and the intake/exit interviews. Tables that played a role in constructing the analysis data frames are documented further on individual wiki pages, linked from the table name.
 
-FIXME: These are only the HeartSteps datastore tables.
+The notes give limitations or complications around use of the *data available* from each file for analysis. Underlying reasons for these issues are documented on the [data issues](Data-issues) wiki page. We emphasize "data available" because essentially every app-based source is subject to missingness; this topic is covered in the [data issues](Data-issues) page and the [data summary](Running-the-data-summary).
 
-Table | Description | Source | Notes
---- | --- | --- | ---
-BucketBookKeeping | Table of all buckets with unique combination of tags. | HeartSteps
-[EMA_Completed](EMA_Completed) | Contains information about whether and when an EMA was completed. | HeartSteps | **Unreliable. Use for time zone only.** (Does not always agree with [EMA_Response](EMA_Response)).
-[EMA_Context_Notified](EMA_Context_Notified) | Information about the user's context when the EMA notification is pushed, including current activity, location, weather, etc. | HeartSteps
-[EMA_Context_Engaged](EMA_Context_Engaged) | Whenever the user engages with the ema in the 1 hour window after the ema is notified at the user specified time, a unique row is created with an engaged_time, as well as many other data. Each row is related to another row in EMA_Context_Notified by contextID. There can be more than 1 row for the same contextID in EMA_Context_Engaged as the user is free to engage with the ema as many times as he/she would like. | HeartSteps | FIXME: What defines an engagement? Interaction with the EMA some specific time after notification? Interaction with the EMA after planning? Interaction with planning? Here "interaction" is viewing or additionally providing input?
-[EMA_Response](EMA_Response) | Whenever the user engages with the ema in the 1-hour window after the ema is notified at the user specified time, a unique row is created with an engaged_time, as well as many other data. Each row is related to another row in EMA_Context_Notified by contextID. There can be more than 1 row for the same contextID in EMA_Context_Engaged as the user is free to engage with the ema as many times as he/she would like. | HeartSteps
-[Heartsteps_Usage_History](Heartsteps_Usage_History) | Whenever the user engages with the Heartsteps application, we send the usage history to the server. There are 4 main pages in Heartsteps where we capture the usage history. | HeartSteps
-MessageList | Table of all messages in the database. | HeartSteps
-[Momentary_Decision](Momentary_Decision) | Table of all message decision randomization in the database. | HeartSteps device
-Motivational_Message | Table of all user-generated motivational messages in the database. | HeartSteps
-[Response](Response) | Table of all user responses to suggestion messages in the database. | HeartSteps
-[Snooze_FromInApp](Snooze_FromInApp) | Table of all snoozes triggered from inside the app – not from responses to suggestion messages. | HeartSteps
-[Structured_Planning_Response](Structured_Planning_Response) | Table of all structured planning responses from the ema. | HeartSteps
-[Unstructured_Planning_Response](Unstructured_Planning_Response) | Table of all unstructured planning responses from the ema. | HeartSteps
-[User_Addresses](User_Addresses) | When the user updates his or her home or work address, we capture the updated value and update the values in User_Data. | HeartSteps
-[User_Calendars](User_Calendars) | When the user updates his or her calendar accounts, we capture the updated value. | HeartSteps
-User_Data | Table of all users. | HeartSteps
-[User_Decision_Times](User_Decision_Times) | When the user updates his or her suggestion message decision randomization and ema time slots, we capture the updated value. | HeartSteps
-User_Last_Updated | When the phone communicates with the server, we update the last_updated time for the user.  | HeartSteps | FIXME: Times here are pretty much all missing?
-Valid_Jawbone_Email_Addresses | When the phone communicates with the server, we update the last_updated time for the user. | HeartSteps
-Valid_User_Email_Addresses | When the phone communicates with the server, we update the last_updated time for the user. | HeartSteps
-[Weather_History](Weather_History) | The server looks at all of the gps_coordinates received throughout the day and composes a list of unique cities. For the cities, the server fetches the high, morning and total precipitation for the day. | HeartSteps
+Table | Description | Notes
+--- | --- | ---
+[EMA_Completed](EMA_Completed) | Intended to record EMA completion status and time of any completion. | Used only for time zone information; completion status is inferred from EMA_Response.
+[EMA_Context_Engaged](EMA_Context_Engaged) | Captures the context in which the user engaged with the EMA. | What constitutes an engagement is not clear, but generally corresponds to interactions with the EMA questions *after* the initial interaction via the EMA notification.
+[EMA_Context_Notified](EMA_Context_Notified) | Captures the context at the time of EMA notification. Also intended to record the planning status and EMA questions provided. | Used only for context; planning and questions provided are inferred from EMA_Response, Structured_Planning_Response and Unstructured_Planning_Response.
+[EMA_Response](EMA_Response) | Provides the user's answers to each EMA question.
+[Heartsteps_Usage_History](Heartsteps_Usage_History) | Captures HeartSteps usage; user interaction with the 4 main pages of the HeartSteps app interface.
+[Momentary_Decision](Momentary_Decision) | Captures the context and result at each decision point for deciding whether or not an activity suggestion is provided.
+Motivational_Message | Gives each motivational message the user entered into the home page of the HeartSteps app.
+[Response](Response) | Captures the context and interaction result (thumbs up/down, snooze, timed out) of the activity suggestion notification.
+[Snooze_FromInApp](Snooze_FromInApp) | Records the times at which the user enabled snooze from the HeartSteps app (as opposed to interaction with an activity suggestion).
+[Structured_Planning_Response](Structured_Planning_Response) | Provides the structured planning options selected by the user.
+[Unstructured_Planning_Response](Unstructured_Planning_Response) | Provides the text the user entered when prompted to complete unstructured planning.
+[User_Addresses](User_Addresses) |  When the user updates his or her home or work address, we capture the updated value and update the values in User_Data. 
+[User_Calendars](User_Calendars) | When the user updates his or her calendar accounts, we capture the updated value. 
+User_Data | Table of all users. 
+[User_Decision_Times](User_Decision_Times) | When the user updates his or her suggestion message decision randomization and ema time slots, we capture the updated value. 
+User_Last_Updated | When the phone communicates with the server, we update the last_updated time for the user.
+Valid_Jawbone_Email_Addresses | When the phone communicates with the server, we update the last_updated time for the user. 
+Valid_User_Email_Addresses | When the phone communicates with the server, we update the last_updated time for the user. 
+[Weather_History](Weather_History) | The server looks at all of the gps_coordinates received throughout the day and composes a list of unique cities. For the cities, the server fetches the high, morning and total precipitation for the day.
