@@ -2,7 +2,7 @@ Here we list all of the CSV files for data from the intake/exit interviews, Hear
 
 The descriptions also give limitations or complications of the data *available* from each file for analysis. Underlying reasons for these issues are documented on the [data issues](Data-issues) wiki page. We emphasize "available" because essentially every app-based source is subject to missingness; this topic is covered in the [data issues](Data-issues) page and the [data summary](Running-the-data-summary).
 
-### Interviews
+#### Interviews
 
 These CSV files are exported manually from Excel spreadsheets, which are maintained by the study coordinators.
 
@@ -12,7 +12,7 @@ Table | Description
 [Survey_Intake](Survey_Intake) | User answers to the intake interview questions.
 Survey_Exit | User answers to the exit interview questions; these re-administer the activity choice index, self-efficacy for physical activity and the IPAQ. See [Survey_Intake](Survey_Intake) for the variable format.
 
-### HeartSteps
+#### HeartSteps
 
 These CSV files contain data captured by the HeartSteps app. Files are exported using Google App Engine tools, following the steps documented on the [exporting data](Exporting-data) wiki page.
 
@@ -35,11 +35,11 @@ User_Data | User name, identifier and time of HeartSteps account creation.
 [User_Decision_Times](User_Decision_Times) | Time slots for suggestion and EMA notifications chosen by the user, apart from some constraints imposed by the app settings menu.
 [Weather_History](Weather_History) | Morning temperature, high temperature and total preciptation for each city represented in the users' GPS coordinates encounted in each day. Time stamps do not have time zone.
 
-### Physical activity tracking
+#### Physical activity tracking
 
-These CSV files are exported from a [web interface](https://jitai-api.appspot.com). 
+These CSV files are exported from a [web interface](https://jitai-api.appspot.com).
 
 Table | Description
 --- | ---
-[google_fit_data_<mm>-<yy>](google_fit_data) | Cumulative step counts per bout of physical activity. What defines a "bout" is not apparent from the Google Fit API.
-[jawbone_step_count_data_<mm>-<yy>](jawbone_step_count_data) | Cumulative step counts per minute in each bout of physical activity. Here a bout is defined differently from Google Fit, but the exact definition is similarly unclear from the Jawbone API.
+[google_fit_data](google_fit_data) | Cumulative step counts per bout of physical activity. What defines a "bout" is not apparent from the Google Fit API.
+[jawbone_step_count_data](jawbone_step_count_data) | Cumulative step counts per minute in each bout of physical activity. Here a bout is defined differently from Google Fit, but the exact definition is similarly unclear from the Jawbone API.
