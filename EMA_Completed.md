@@ -1,4 +1,4 @@
-Attribute | Possible Values | Description
+Attribute | Value | Description
 --- | --- | ---
 contextID | String | Key
 userID | String (email address) | Unique identifier for user
