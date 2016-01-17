@@ -4,13 +4,13 @@ The descriptions also give limitations or complications of the data *available* 
 
 ### Interviews
 
-These CSV files are exported from Excel files maintained by the study coordinators.
+These CSV files are exported manually from Excel spreadsheets, which are maintained by the study coordinators.
 
 Table | Description
 --- | ---
 [HeartSteps Participant Directory](HeartSteps-Participant-Directory) | User names, identifiers, intake and exit dates, and notes on study participation (e.g. study dropout, international travel, technical issues).
 [Survey_Intake](Survey_Intake) | User answers to the intake interview questions.
-[Survey_Exit](Survey_Exit) | User answers to the exit interview questions.
+Survey_Exit | User answers to the exit interview questions; these re-administer the activity choice index, self-efficacy for physical activity and the IPAQ. See [Survey_Intake](Survey_Intake) for the variable format.
 
 ### HeartSteps
 
@@ -37,6 +37,9 @@ User_Data | User name, identifier and time of HeartSteps account creation.
 
 ### Physical activity tracking
 
+These CSV files are exported from a [web interface](https://jitai-api.appspot.com). 
+
 Table | Description
 --- | ---
-google_fit_data |
+[google_fit_data_<mm>-<yy>](google_fit_data) | Cumulative step counts per bout of physical activity. What defines a "bout" is not apparent from the Google Fit API.
+[jawbone_step_count_data_<mm>-<yy>](jawbone_step_count_data) | Cumulative step counts per minute in each bout of physical activity. Here a bout is defined differently from Google Fit, but the exact definition is similarly unclear from the Jawbone API.

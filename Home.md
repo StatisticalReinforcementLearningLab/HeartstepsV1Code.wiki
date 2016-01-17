@@ -1,10 +1,10 @@
 #### Detailed instructions to get started with the data
 
-1. [Mounting M+Box](Mounting-box)
-2. [Exporting data](Exporting-data)
-3. [Preparing data for analysis](Preparing-data-for-analysis)
-4. [Running the data summary](Running-the-data-summary)
-5. [Running data analysis](Running-data-analysis)
+1. [Mounting M+Box](1-Mounting-box)
+2. [Exporting data](2-Exporting-data)
+3. [Preparing data for analysis](3-Preparing-data-for-analysis)
+4. [Running the data summary](4-Running-the-data-summary)
+5. [Running data analysis](5-Running-data-analysis)
 
 #### Data documentation
 
