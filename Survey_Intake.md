@@ -16,8 +16,7 @@ children | Number of children of the user
 childhome | Number of children in the user's household
 occupation | User's job title
 education | Highest level of education completed
-vacation | Answer (0=no, 1=yes, 2=not sure) to: "Do you anticipate going on vacation or out of town for more than two days at a time during the next six
-weeks?"
+vacation | Answer (0=no, 1=yes, 2=not sure) to: "Do you anticipate going on vacation or out of town for more than two days at a time during the next six weeks?"
 
 #### Mobile phone use
 

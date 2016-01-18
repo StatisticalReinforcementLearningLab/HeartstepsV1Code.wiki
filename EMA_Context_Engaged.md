@@ -1,21 +1,20 @@
-Attribute | Possible Values | Description | Notes
---- | --- | --- | ---
-contextID | String | References a row in EMA_Context_Notified | **Unreliable.**
-userID | String (email address) | Unique identifier for user.
-engaged_time | DateTime (yyyy-mm-dd HH:mm:ss) | The date/time when the user engages with the ema.
-gps_coordinate | String (latitude_longitude) | Location at the time when the user engaged with the ema.
-recognized_activity | STILL, ON_BICYCLE, WALKING, RUNNING, ON_FOOT, IN_VEHICLE, UNKNOWN | Based on Google Activity Recognition on Android device. The recorded value is the activity with the highest sum of "confidence number" over 90 second operations.
-location_category | work, home, or the category of the location | Server computes this value based on gps_coordinate.
-location_exact | work, home, or the exact name of the location | Server computes this value based on gps_coordinate.
-calendar | "String ("free" or "busy")" | The user's calendar busyness. The value is determined by looking at the user's entire specified calendar accounts schedule between the notified_time and 60 minutes later from then.
-city | String | "The city computed from "gps_coordinate". Server computes this value."
-distance | Double | If the location_category is either work or home, distance (in meters) between where the phone was when the ema was notified and work/home. Otherwise, this is the distance between the gps_coordinate and the closest known location_exact.
-home | String (latitude_longitude) | The coordinate of the home address
-work | String (latitude_longitude) | The coordinate of the work address
-interaction_count | Integer | The number of times the screen was turned on since the user was notified and until the user began the ema.
-snow | Double | The precipitation amount of snow in mm. Server computes this value.
-precipitation_chance | Double (between 0 and 100) | The precipitation chance between when the user engaged with the ema and 1 hour after.
-weather_condition | Clear, misting, rain, partly cloudy, overcast etc | Weather wundergroun's (API) classification of current weather type at the time the user engaged with the ema.
-temperature | Double | In degress Celsius. Server computes this value based on gps_coordinate.
-valid | "true", "false" | If true, then the recognized_activity is valid. If false, then the recognized_activity value is "N/A". The recognized_activity value must be looked up in EMA_Context_Notified. False value is a result of an incidence where the user engages with the ema within 90 seconds after the ema is notified.
-windspeed | Double | In miles per hour. Server computes this value based on gps_coordinate.
+Variable | Description
+--- | ---
+contextID | User-EMA identifier
+userID | User identifier; assigned gmail account
+engaged_time | Date-time string (yyyy-MM-dd HH:mm:ss) for the EMA engagement time
+interaction_count | Number of times the screen was turned on between EMA notification and EMA interaction
+calendar | Calendar busyness ("free" or "busy") up to 60 minutes from EMA notification
+recognized_activity | Google Activity Recognition result; the [Detected Activity](https://developers.google.com/android/reference/com/google/android/gms/location/DetectedActivity) type with the highest confidence level, evaluated within 90 seconds of EMA engagement
+valid | Indicator ("true" or "false") that the Google Activity Recognition result is valid. If "false", the detected activity should be looked up from EMA_Context_Notified. calendar | Calendar busyness ("free" or "busy") up to 60 minutes from EMA engagement
+gps_coordinate | GPS coordinate (latitude_longitude) giving the location at the time of engagement
+city | City name corresponding to the GPS coordinate
+location_category | Location category ("work", "home" or the [Google Place Type](https://developers.google.com/places/supported_types)) based on the GPS coordinate
+distance | Distance in meters from the location category
+home | GPS coordinate (latitude_longitude) the home address
+work | GPS coordinate (latitude_longitude) the work address
+weather_condition | Current weather condition classification from Weather Underground's API, based on the GPS coordinate
+temperature | Temperature in celsius, based on the GPS coordinate
+windspeed | Wind speed in miles per hour, based on the GPS coordinate
+precipitation_chance | Precipitation chance (between 0 and 100) up to 60 minutes from EMA engagement, based on the GPS coordinate
+snow | Snowfall in millimeters, based on the GPS coordinate

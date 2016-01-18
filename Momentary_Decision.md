@@ -1,28 +1,30 @@
-Attribute | Possible Values | Description | Notes
---- | --- | --- | ---
-decisionID | String | Key. | **Unreliable**. Subject to race condition.
-userID | String (email address) | Unique identifier for user.
-calendar | String ("free" or "busy") | The user's calendar busyness. The value is determined by looking at the user's entire specified calendar accounts schedule between the message decision randomization and 60 minutes later from then.
-time_stamp | DateTime (yyyy-mm-dd HH:mm:ss) | The local time at which the message randomization is sent back to the phone.
-day_Of_Week | Mon, Tues, Wed, Thurs, Fri, Sat, Sun | Server computed based on time_stamp.
-city | String | The city computed from "gps_coordinate". Server computes this value.
-recognized_activity | STILL, ON_BICYCLE, WALKING, RUNNING, ON_FOOT, IN_VEHICLE, UNKNOWN | Based on Google Activity Recognition on Android device. The recorded value is the activity with the highest sum of "confidence number" over 90 second operations.
-location_category | work, home, or the category of the location | Server computes this value based on gps_coordinate.
-location_exact | work, home, or the exact name of the location | Server computes this value based on gps_coordinate.
-distance | Double | If the location_category is either work or home, distance (in meters) between where the phone was when the message decision randomization was sent and work/home. Otherwise, this is the distance between the gps_coordinate and the closest known location_exact.
-home | String (latitude_longitude) | The coordinate of the home address
-work | String (latitude_longitude) | The coordinate of the work address
-front_end_application | String | The Android package name of the application that the user was using when the message decision randomization was sent. If the screen was turned off (i.e. the user was not engaging with the phone), then "NA".
-gps_coordinate | String (latitude_longitude) | Location at the time when the message decision randomization was sent to the server.
-is_prefetch | "true" or "false" | If true, then this momentary_decision row is a prefetch (not intended to notify the user, but keep as a backup message in case the user does not have internet connection at the time of the actual message decision randomization. If false, then this momentary_decision row is the actual message decision randomization.
-is_randomized | "true" or "false" | The 60%-40% randomization computed on the Android device. If true, and is_prefetch is false, then notify the user unless the recognized_activity and snooze_status values indicate otherwise. If false, do not notify the user.
-notify | "True" or "False" | If recognized_activity is "WALKING" or "RUNNING" or "IN_VEHICLE", then the is_randomized is overridden to "False". Only if notify is "True" is this momentary_decision is notified to the user.
-snow | Double | The precipitation amount of snow in mm. Server computes this value.
-precipitation_chance | Double (between 0 and 100) | The precipitation chance between when the message decision randomization is sent and 1 hour after.
-weather_condition | Clear, misting, rain, partly cloudy, overcast etc | Weather wundergroun's (API) classification of current weather type at the time the message decision randomization is sent.
-temperature | Double | In degress Celsius. Server computes this value based on gps_coordinate.
-returned_message | String | The message that the user sees on the Android device. If notify is "False", then the returned_message is "do_not_notify".
-snooze_status | "true" or "false" | True if snoozed, false if not snoozed.
-time_slot | "morning", "lunch", "afternoon", "evening", "dinner" | The time slot of this message decision randomization.
-valid | "true", "false" | If true, then the recognized_activity is valid. If false, then the recognized_activity value is "N/A".
-windspeed | Double | In miles per hour. Server computes this value based on gps_coordinate.
+Variable | Description
+--- | ---
+decisionID | User-decision identifier
+userID | User identifier; assigned gmail account
+time_stamp | Date-time string (yyyy-MM-dd HH:mm:ss) for the time at which the timezone | Time stamp time zone name, dependent on the phone's localization settings
+UTC_to_local_delta | Time stamp offset in hours from GMT/UTC, taking into account daylight savings time
+decision result is sent to the phone
+time_slot | Decision time slot type ("morning", "lunch", "afternoon", "evening", "dinner")
+day_of_week | Day of week ("Mon"-"Sun" or "") of the decision time slot
+is_prefetch | Indicator ("true" or "false") that the decision result is based on prefetched contextual information, retrieved 30 minutes prior to the decision time slot
+is_randomized | Randomization status ("true" or "false")
+notify | Decision result ("True" or "False"), combining the randomization status and availability
+returned_message | Message text sent to the user. If the decision result is "false", the string "do_not_notify".
+snooze_status | Indicator ("true" or "false") that snooze is enabled at the decision time slot
+front_end_application | Android package name of the application that in use at the time stamp. If the screen was turned off, then "NA".
+recognized_activity | Google Activity Recognition result; the [Detected Activity](https://developers.google.com/android/reference/com/google/android/gms/location/DetectedActivity) type with the highest confidence level, evaluated within 90 seconds of the decision time slot
+valid | Indicator ("true", "false") that the Google Activity Recognition result is valid
+calendar | Calendar busyness ("free" or "busy") up to 60 minutes from the decision time slot
+gps_coordinate | GPS coordinate (latitude_longitude) giving the location at the time stamp
+city | City name corresponding to the GPS coordinate
+location_exact | Location description ("work", "home", or establishment name) based on the GPS coordinate
+location_category | Location category ("work", "home" or the [Google Place Type](https://developers.google.com/places/supported_types)) based on the GPS coordinate
+distance | Distance in meters from the location category
+home | GPS coordinate (latitude_longitude) the home address
+work | GPS coordinate (latitude_longitude) the work address
+weather_condition | Current weather condition classification from Weather Underground's API, based on the GPS coordinate
+temperature | Temperature in celsius, based on the GPS coordinate
+windspeed | Wind speed in miles per hour, based on the GPS coordinate
+precipitation_chance | Precipitation chance (between 0 and 100) up to 60 minutes from the time stamp, based on the GPS coordinate
+snow | Snowfall in millimeters, based on the GPS coordinate

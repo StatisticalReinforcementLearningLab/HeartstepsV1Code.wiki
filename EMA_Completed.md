@@ -1,6 +1,8 @@
-Attribute | Value | Description
---- | --- | ---
-contextID | String | Key
-userID | String (email address) | Unique identifier for user
-completed | "true" or "false" | **Unreliable.** Indicates whether this particular ema was completed (true) or not completed (false)
-time_stamp | DateTime (yyyy-mm-dd HH:mm:ss) | If "completed" is "false", then the time_stamp is the time at which this ema was notified. If "completed" is "true", then the time_stamp is the time at which the user completed this (identified by contextID) ema.
+Variable | Description
+--- | ---
+contextID | User-EMA identifier
+userID | User identifier; assigned gmail account
+completed | Indicates whether each EMA was completed (true) or not (false)
+time_stamp | Date-time string (yyyy-MM-dd HH:mm:ss) for the EMA notification time, if 'completed' is 'false', or the completion time, if 'completed' is 'true'
+timezone | Time stamp time zone name, dependent on the phone's localization settings
+UTC_to_local_delta | Time stamp offset in hours from GMT/UTC, taking into account daylight savings time

@@ -1,12 +1,14 @@
-Attribute | Possible Values | Description | Notes
---- | --- | --- | ---
-emaID | String | Key.
-userID | String (email address) | Unique identifier for user.
-contextID | String | References a row in EMA_Context_Notified, EMA_Context_Completed and EMA_Context_Engaged. | **Unreliable.**
-time_stamp | DateTime (yyyy-mm-dd HH:mm:ss) | The date/time when the response was sent to the server.
-message | A suggestion message or "N/A" | Text of the suggestion given earlier in the day which is referenced in EMA questions 6 and 7. | For EMA question 6 (7), the user is asked why he/she rated a particular suggestion a thumbs-down (thumbs-up).
-message_time | DateTime (yyyy-mm-dd HH:mm:ss) | The time at which the user responded to the suggestion ("message") referenced by EMA questions 6 & 7.
-order | Integer | The order of this ema response. | Should be used to determine actual ordered question set in place of `ema_set_today` in [EMA_Context_Notified](EMA_Context_Notified).
-question | String | Identifier of the question associated with a particular response (1-8, research1-research4)
-response | String | The user's response to this ema question.
-other | String or <null> | One of the response choices is "other", where the user has to put in a free response. This is the text of the free response.
+Variable | Description
+--- | ---
+emaID | User-EMA-question identifier
+userID | User identifier; assigned gmail account
+contextID | User-EMA identifier
+time_stamp | Date-time string (yyyy-MM-dd HH:mm:ss) for the time that the EMA answer was sent to the server
+timezone | Time stamp time zone name, dependent on the phone's localization settings
+UTC_to_local_delta | Time stamp offset in hours from GMT/UTC, taking into account daylight savings time
+order | Rank order for which the EMA question was displayed to the user
+question | EMA question (1-8, research1-research4)
+message | The suggestion message referenced in the question or "N/A" if the EMA question is not 6 or 7
+message_time | Date-time string (yyyy-MM-dd HH:mm:ss) for the time of the referenced suggestion message or, if the EMA question is not 6 or 7, the EMA notification time
+response | User's answer to the EMA question, with checklist answers @-delimited
+other | If the answer is (in part) "other", the text that the user entered to describe "other"

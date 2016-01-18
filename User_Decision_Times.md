@@ -1,10 +1,10 @@
-Attribute | Possible Values | Description
---- | --- | ---
-userID | String (email address) | Unique identifier for user.
-time_updated | DateTime (yyyy-mm-dd HH:mm:ss) | The date/time when the user updated any of his/her time slot information.
-morning | HH:mm | Morning suggestion message decision randomization time. In 24 hour time (i.e. 10pm is 22:00)
-lunch | HH:mm | Lunch suggestion message decision randomization time. In 24 hour time (i.e. 10pm is 22:00)
-afternoon | HH:mm | Afternoon suggestion message decision randomization time. In 24 hour time (i.e. 10pm is 22:00)
-evening | HH:mm | Evening suggestion message decision randomization time. In 24 hour time (i.e. 10pm is 22:00)
-dinner | HH:mm | Dinner suggestion message decision randomization time. In 24 hour time (i.e. 10pm is 22:00)
-ema | HH:mm | EMA suggestion message decision randomization time. In 24 hour time (i.e. 10pm is 22:00)
+Variable | Description
+--- | ---
+userID | User identifier; assigned gmail account
+time_updated | Date-time string (yyyy-MM-dd HH:mm:ss) for the time at which the user updated their notification time slots
+morning | Time slot string (HH:mm) selected for the morning activity suggestion
+lunch | Time slot string (HH:mm) selected for the lunch activity suggestion
+afternoon | Time slot string (HH:mm) selected for the afternoon activity suggestion
+evening | Time slot string (HH:mm) selected for the evening activity suggestion
+dinner | Time slot string (HH:mm) selected for the dinner activity suggestion
+ema | Time slot string (HH:mm) selected for the EMA activity suggestion

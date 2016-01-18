@@ -1,24 +1,24 @@
-FIXME: Clarify what is meant by "EMA was notified".
-
-Attribute | Possible Values | Description | Notes
---- | --- | --- | ---
-contextID | String | Key. | **Unreliable.** Doesn't include all values found in other tables, different contextIDs assigned to same EMA.
-userID | String (email address) | Unique identifier for user.
-ema_set_today | String (each ema tag separated by ",") | The exact order of questions provided in the EMA. | **Unreliable.** Race condition. Order should be inferred from [EMA_Response](EMA_Response), but is not entirely recoverable.
-notified_time | DateTime (yyyy-mm-dd HH:mm:ss) | The date/time when the notification for each EMA was pushed to the user.
-gps_coordinate | String (latitude_longitude) | User's GPS coordinates (location) at the time the EMA was notified.
+Variable | Description
+--- | ---
+contextID | User-EMA identifier
+userID | User identifier; assigned gmail account
+notified_time | Date-time string (yyyy-MM-dd HH:mm:ss) for the EMA notification time
+timezone | Notification time zone name, dependent on the phone's localization settings
+UTC_to_local_delta | Notification time offset in hours from GMT/UTC, taking into account daylight savings time
+ema_set_today | Order of the questions provided in the EMA
+planning_today | Type of planning (no_planning, structured, unstructured) provided with the EMA
 front_end_application | String | The Android _package name_ of the app the user was using when the EMA was notified. If the screen was turned off (i.e. the user was not engaging with the phone), then "NA".
-calendar | String ("free" or "busy") | The user's calendar busyness. The value is determined by looking at the user's entire specified calendar accounts schedule between the notified_time and 60 minutes later from then. | Unused.
-city | String | The city computed from "gps_coordinate". Server computes this value.
-recognized_activity | STILL, ON_BICYCLE, WALKING, RUNNING, ON_FOOT, IN_VEHICLE, UNKNOWN | Based on Google Activity Recognition on Android device. The recorded value is the activity with the highest sum of "confidence number" over 90 second operations.
-location_category | work, home, or the category of the location | Server computes this value based on gps_coordinate.
-location_exact | work, home, or the exact name of the location | Server computes this value based on gps_coordinate.
-distance | Double | If the location_category is either work or home, distance (in meters) between where the phone was when the ema was notified and work/home. Otherwise, this is the distance between the gps_coordinate and the closest known location_exact.
-home | String (latitude_longitude) | The coordinate of the home address
-work | String (latitude_longitude) | The coordinate of the work address
-planning_today | no_planning, structured, unstructured | Type of planning delivered with this EMA. | **Unreliable.** Race condition. Inferred from [EMA_Response](EMA_Response) for completed EMAs, but still largely unknown.
-snow | Double | The precipitation amount of snow in mm. Server computes this value. 
-precipitation_chance | Double (between 0 and 100) | The precipitation chance between when the ema was notified and 1 hour after.
-weather_condition | Clear, misting, rain, partly cloudy, overcast etc | Weather wunderground's (API) classification of current weather type at the time the ema was notified.
-temperature | Double | In degrees Celsius. Server computes this value based on gps_coordinate.
-windspeed | Double | In miles per hour. Server computes this value based on gps_coordinate.
+recognized_activity | Google Activity Recognition result; the [Detected Activity](https://developers.google.com/android/reference/com/google/android/gms/location/DetectedActivity) type with the highest confidence level, evaluated within 90 seconds of EMA notification
+calendar | Calendar busyness ("free" or "busy") up to 60 minutes from EMA notification
+gps_coordinate | GPS coordinate (latitude_longitude) giving the location at the time of notification
+city | City name corresponding to the GPS coordinate
+location_exact | Location description ("work", "home", or establishment name) based on the GPS coordinate
+location_category | Location category ("work", "home" or the [Google Place Type](https://developers.google.com/places/supported_types)) based on the GPS coordinate
+distance | Distance in meters from the location category
+home | GPS coordinate (latitude_longitude) the home address
+work | GPS coordinate (latitude_longitude) the work address
+weather_condition | Current weather condition classification from Weather Underground's API, based on the GPS coordinate
+temperature | Temperature in celsius, based on the GPS coordinate
+windspeed | Wind speed in miles per hour, based on the GPS coordinate
+precipitation_chance | Precipitation chance (between 0 and 100) up to 60 minutes from EMA notification, based on the GPS coordinate
+snow | Snowfall in millimeters, based on the GPS coordinate

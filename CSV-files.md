@@ -37,7 +37,7 @@ User_Data | User name, identifier and time of HeartSteps account creation.
 
 #### Physical activity tracking
 
-These CSV files are exported from a [web interface](https://jitai-api.appspot.com).
+These CSV files are exported from a [web interface](https://jitai-api.appspot.com), following the steps documented on the [exporting data](Exporting-data) wiki page.
 
 Table | Description
 --- | ---

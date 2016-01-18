@@ -1,6 +1,6 @@
-Attribute | Possible Values | Description
---- | --- | ---
-userID | String (email address) | Unique identifier for user.
-time_updated | DateTime (yyyy-mm-dd HH:mm:ss) | The date/time when the user updated his/her home/work address.
-home | String (latitude_longitude) | The coordinate of the updated home address
-work | String (latitude_longitude) | The coordinate of the updated work address
+Variable | Description
+--- | ---
+userID | User identifier; assigned gmail account
+time_updated | Date-time string (yyyy-MM-dd HH:mm:ss) for the time at which the user updated their home/work address
+home | GPS coordinate (latitude_longitude) the updated home address
+work | GPS coordinate (latitude_longitude) the updated work address
