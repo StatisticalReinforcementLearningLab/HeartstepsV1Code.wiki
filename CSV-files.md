@@ -4,13 +4,14 @@ The descriptions also give limitations or complications of the data *available* 
 
 #### Interviews
 
-These CSV files are exported manually from Excel spreadsheets, which are maintained by the study coordinators.
+These CSV files are primarily exported manually from Excel spreadsheets, which are maintained by the study coordinators.
 
 Table | Description
 --- | ---
 [HeartSteps Participant Directory](HeartSteps-Participant-Directory) | User names, identifiers, intake and exit dates, and notes on study participation (e.g. study dropout, international travel, technical issues).
 [Survey_Intake](Survey_Intake) | User answers to the intake interview questions.
 Survey_Exit | User answers to the exit interview questions; these re-administer the activity choice index, self-efficacy for physical activity and the IPAQ. See [Survey_Intake](Survey_Intake) for the variable format.
+TestX_AppUsageData | The exit interview also involved downloading data from an [app usage tracker](https://play.google.com/store/apps/details?id=com.agrvaibhav.AppUsageTracking), which is installed on the phone at intake. This file records the time and duration of use for any application installed on the user's phone.
 
 #### HeartSteps
 
