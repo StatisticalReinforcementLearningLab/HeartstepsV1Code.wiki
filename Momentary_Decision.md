@@ -1,6 +1,6 @@
 Variable | Description
 --- | ---
-decisionID | User-decision identifier
+decisionID | User-decision identifier, intended to link between Momentary_Decision and [Response](Response). However some decisionIDs are associated with different decision points, due to a race condition. Pre-fetched and non-pre-fretched decisions for the same decision point are assigned the same decisionID. Under this form of duplication, the pre-fetch data can be discarded. In a limited number of cases the pre-fetch data are used due to a race condition.
 userID | User identifier; assigned gmail account
 time_stamp | Date-time string (yyyy-MM-dd HH:mm:ss) for the time at which the timezone | Time stamp time zone name, dependent on the phone's localization settings
 UTC_to_local_delta | Time stamp offset in hours from GMT/UTC, taking into account daylight savings time
@@ -10,7 +10,7 @@ day_of_week | Day of week ("Mon"-"Sun" or "") of the decision time slot
 is_prefetch | Indicator ("true" or "false") that the decision result is based on prefetched contextual information, retrieved 30 minutes prior to the decision time slot
 is_randomized | Randomization status ("true" or "false")
 notify | Decision result ("True" or "False"), combining the randomization status and availability
-returned_message | Message text sent to the user. If the decision result is "false", the string "do_not_notify".
+returned_message | Message text sent to the user, converted to ASCII. If the decision result is "false", the string "do_not_notify". To enable consistent linkage between the suggestion-related tables, we further strip all punctuation.
 snooze_status | Indicator ("true" or "false") that snooze is enabled at the decision time slot
 front_end_application | Android package name of the application that in use at the time stamp. If the screen was turned off, then "NA".
 recognized_activity | Google Activity Recognition result; the [Detected Activity](https://developers.google.com/android/reference/com/google/android/gms/location/DetectedActivity) type with the highest confidence level, evaluated within 90 seconds of the decision time slot

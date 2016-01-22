@@ -1,12 +1,12 @@
 Variable | Description
 --- | ---
-decisionID | User-decision identifier
+decisionID | User-decision identifier, intended to link between Response and [Momentary_Decision](Momentary_Decision). However some decisionIDs are associated with different decision points, due to a race condition.
 userID | User identifier; assigned gmail account
 notified_time | Date-time string (yyyy-MM-dd HH:mm:ss) for the suggestion notification time
 responded_time | Date-time string (yyyy-MM-dd HH:mm:ss) for the time at which the user either rated the message (thumbs up/down, snooze) or the notification timed out
 timezone | Responded time zone name, dependent on the phone's localization settings
 UTC_to_local_delta | Responded time offset in hours from GMT/UTC, taking into account daylight savings time
-notification_message | Suggestion message text
+notification_message | Suggestion message text converted to ASCII, with the conversion inconsistent from the returned_message in [Momentary_Decision](Momentary_Decision). To enable consistent linkage between the suggestion-related tables, we further strip all punctuation.
 response | Suggestion message rating ("no_response", "good", "bad", "snoozed_for_X_hours")
 interaction_count | Number of times the phone screen was turned on before the responded time
 time_lag | Time lag in seconds between the suggestion notification and either the user rating or the notification time out

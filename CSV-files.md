@@ -1,4 +1,4 @@
-Here we list all of the CSV files for data from the intake/exit interviews, HeartSteps, Jawbone and Google Fit. Tables that played a role in constructing the analysis data frames are documented further on individual wiki pages, linked from the table name.
+Here we list all of the CSV files for data from the intake/exit interviews, HeartSteps, Jawbone and Google Fit. These data require considerable processing before it can be reasonably analyzed, so only the [analysis data frames](Analysis-data-frames) should be used. Tables that played a role in constructing the analysis data frames are documented further on individual wiki pages, linked from the table name.
 
 The descriptions also give limitations or complications of the data *available* from each file for analysis. Underlying reasons for these issues are documented on the [data issues](Data-issues) wiki page. We emphasize "available" because essentially every app-based source is subject to missingness; this topic is covered in the [data issues](Data-issues) page and the [data summary](Running-the-data-summary).
 
@@ -15,11 +15,11 @@ TestX_AppUsageData | The exit interview also involved downloading data from an [
 
 #### HeartSteps
 
-These CSV files contain data captured by the HeartSteps app. Files are exported using Google App Engine tools, following the steps documented on the [exporting data](Exporting-data) wiki page.
+These CSV files generally contain data captured by the HeartSteps app. Files are exported using Google App Engine tools, following the steps documented on the [exporting data](Exporting-data) wiki page.
 
 Table | Description
 --- | ---
-[EMA_Completed](EMA_Completed) | EMA completion status and time, but used only for time zones; completion status is inferred from EMA_Response.
+[EMA_Completed](EMA_Completed) | EMA completion status and time, but does not always reflect the data in EMA_Response; EMA_Completed thus is used only for time zone information.
 [EMA_Context_Engaged](EMA_Context_Engaged) | Context in which the user engaged with the EMA. What constitutes an engagement is not clear, but generally corresponds to interactions with the EMA questions *after* the initial interaction via the EMA notification.
 [EMA_Context_Notified](EMA_Context_Notified) | Context at the time of EMA notification and administered planning/EMA questions. The latter are recorded under a race condition; we instead infer from EMA_Response, Structured_Planning_Response and Unstructured_Planning_Response.
 [EMA_Response](EMA_Response) | Answers to each EMA question. Time stamps for each answer have no time zone.
@@ -27,6 +27,7 @@ Table | Description
 [Momentary_Decision](Momentary_Decision) | Context and decision result for the decision on whether or not an activity suggestion is provided.
 Motivational_Message | Motivational messages the user entered into the home page of the HeartSteps app.
 [Response](Response) | Context and interaction result (thumbs up/down, snooze, timed out) of the activity suggestion notification.
+[Reviewed_Heartsteps_Messages](Reviewed_Heartsteps_Messages) | Unique suggestion messages with all relevant tags. Used for post-hoc tagging, since the messages and the tags relevant to the context were not captured by HeartSteps.
 [Snooze_FromInApp](Snooze_FromInApp) | Times at which the user enabled snooze from the HeartSteps app (as opposed to interaction with an activity suggestion).
 [Structured_Planning_Response](Structured_Planning_Response) | Structured planning options selected by the user.
 [Unstructured_Planning_Response](Unstructured_Planning_Response) | Text the user entered when prompted to complete unstructured planning.

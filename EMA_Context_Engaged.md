@@ -1,6 +1,6 @@
 Variable | Description
 --- | ---
-contextID | User-EMA identifier
+contextID | User-EMA identifier, intended to link between EMA tables. However some EMAs are associated with more than one contextID.
 userID | User identifier; assigned gmail account
 engaged_time | Date-time string (yyyy-MM-dd HH:mm:ss) for the EMA engagement time
 interaction_count | Number of times the screen was turned on between EMA notification and EMA interaction

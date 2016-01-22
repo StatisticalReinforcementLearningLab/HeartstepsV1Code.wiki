@@ -2,7 +2,7 @@ Variable | Description
 --- | ---
 emaID | User-EMA-question identifier
 userID | User identifier; assigned gmail account
-contextID | User-EMA identifier
+contextID | User-EMA identifier. Intended to link between EMA tables, but some EMAs are associated with more than one contextID.
 time_stamp | Date-time string (yyyy-MM-dd HH:mm:ss) for the time that the EMA answer was sent to the server
 timezone | Time stamp time zone name, dependent on the phone's localization settings
 UTC_to_local_delta | Time stamp offset in hours from GMT/UTC, taking into account daylight savings time
