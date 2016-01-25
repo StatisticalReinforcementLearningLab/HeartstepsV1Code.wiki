@@ -5,9 +5,9 @@
 3. [Preparing data for analysis](3-Preparing-data-for-analysis)
 4. [Running the data summary](4-Running-the-data-summary)
 5. [Running data analysis](5-Running-data-analysis)
-6. [Getting familar with data issues](6-Data-issues)
 
 #### Data documentation
 
-- [CSV files](CSV-files): Source data files, accessible as data frames contained in the R workspace file csv.RData. Data frames are named with a short version of the CSV file name, for convenience.
-- [Analysis data frames](Analysis-data-frames): R data frames contained in the R workspace file analysis.RData
+- [Overview of data issues](A-Data-issues)
+- [CSV files](B-CSV-files): Source data files, accessible as data frames contained in the R workspace file csv.RData. Data frames are named with a short version of the CSV file name, for convenience.
+- [Analysis data frames](C-Analysis-data-frames): R data frames contained in the R workspace file analysis.RData

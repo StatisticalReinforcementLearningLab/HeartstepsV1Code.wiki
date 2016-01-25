@@ -29,7 +29,7 @@ You may need to close and reopen File Explorer for the new drive to appear.
 - Install the WebDAV client [davfs2](http://savannah.nongnu.org/projects/davfs2) and create a mount point called `mbox` in your home directory with the following terminal commands. Here `USER` should be replaced with your own system login name.
 ```shell
 sudo sed -ir 's/^# use_locks(.+)1$/# use_locks\10/g' /etc/davfs2/davfs2.conf
-sudo dpkg-reconfigure davfs2
+sudo dpkg-reconfigure davfs2     # select <Yes>
 sudo usermod -a -G davfs2 USER
 mkdir ~/mbox
 echo "https://dav.box.com/dav /home/USER/mbox davfs rw,user,noauto 0 0" | sudo tee -a /etc/fstab
