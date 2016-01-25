@@ -13,8 +13,10 @@ HeartSteps did not have handshake protocols to ensure an active connection betwe
 #### HeartSteps app killed by the user
 
 User interaction with a HeartSteps notification typically begins by the user swiping down to expand the notification shade. At this point the notification can be interacted with two ways:
+
 1. If no other app notifications appear in the shade, the user can view the activity suggestion message and provide an answer (thumbs up/down or enable snooze).
 2. The user can touch the expanded notification. This will open the HeartSteps app, which appears as a window to enter thumbs up/down or enable snooze.
+
 If, once an answer is provided via method 2, the user views recent apps and swipes HeartSteps away before HeartSteps can send data to the server, then all data related to this suggestion time slot is lost.
 
 Depending on the user's preference for method 1 or 2, this scenario might amount to persistent or intermittent time slots at which we have no suggestion-related data. Note that this cannot be readily distinguished from the above scenario.
@@ -29,4 +31,4 @@ These problems are mitigated in the (analysis data frames)[Analysis-data-frames]
 
 #### System locale
 
-HeartSteps app issues were prevalent on phones whose Android locale was set to any language other than some variant of English (e.g. Traditional Chinese). This resulted in both data loss and quality issues. Users associated with non-English locale are readily identified by the invalid timezone variable value "????????"; these subjects should be excluded from any analysis.
+HeartSteps app issues were prevalent on phones whose Android locale was set to any language other than some variant of English (e.g. Traditional Chinese). This resulted in both data loss and quality issues. Users associated with non-English locale are readily identified by the invalid timezone variable value "????????"; these subjects are excluded from all but the user-level analysis data frames.
