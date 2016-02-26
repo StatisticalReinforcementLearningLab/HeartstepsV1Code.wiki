@@ -24,6 +24,9 @@ The mount point for your M+Box account's root folder should be `/Volumes/dav`.
 
 You may need to close and reopen File Explorer for the new drive to appear.
 
+
+In the event that you need to access M+Box from both standard and elevated profiles in Windows, see [this link](https://technet.microsoft.com/en-ca/library/ee844140%28v=ws.10%29.aspx). (Note: This requires editing the registry. Incorrectly editing the registry may severely damage your system or make your system unsafe. Do so at your own risk.)
+
 #### Ubuntu
 
 - Install the WebDAV client [davfs2](http://savannah.nongnu.org/projects/davfs2) and create a mount point called `mbox` in your home directory with the following terminal commands. Here `USER` should be replaced with your own system login name.
