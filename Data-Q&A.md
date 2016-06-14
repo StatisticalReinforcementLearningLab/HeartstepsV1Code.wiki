@@ -6,6 +6,6 @@ This is a space to record questions and answers about the structure of the data,
 
 * If a user does not answer an EMA question, is a row created in [[EMA_Response|Table-EMA_Response]]?
 
-* What is the "one-hour window" after the EMA is sent to the user? Are engagements and responses not recorded if they take place more than one-hour after the EMA notification? 
+* What is the "one-hour window" after the EMA is sent to the user? Are engagements and responses not recorded if they take place more than one hour after the EMA notification? 
 
 * What constitutes a single "engagement" with the EMA?
