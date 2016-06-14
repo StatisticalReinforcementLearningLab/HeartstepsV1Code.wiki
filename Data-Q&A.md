@@ -3,6 +3,7 @@ This is a space to record questions and answers about the structure of the data,
 --
 ##EMA Data
 * contextID is supposed to identify each user-EMA combination. Why are some EMAs associated with more than one contextID? Is this issue resolved in [workspace.csv.R](../blob/master/workspace.csv.R)?
+ > As of a few months ago, we weren't sure why this was happening (see summary.pdf in Box or summary.Rnw). I believe we were able to do some ad-hoc matching to align and group everything, but I'll look into this. -NJS
 
 * If a user does not answer an EMA question, is a row created in [[EMA_Response|Table-EMA_Response]]?
 
