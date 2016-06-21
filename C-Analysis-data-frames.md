@@ -11,4 +11,6 @@ Data Frame | Description
 [jbslot](jbslot-Data-Frame) | Contains minute-by-minute step counts from the Jawbone API and basic identifying features of each user.
 [gfslot](gfslot-Data-Frame) | Contains step counts from Google Fit, by epoch of activity (Google Fit provides step counts aggregated from bouts of activity), as well as basic identifying features of each user.
 [ema](ema-Data-Frame)| Row for each user-ema-question (generated from EMA_Response.csv)
-[engage](engage-Data-Frame)| Generated from EMA_Context_engaged, presumably one row per engagement with the EMA (?)
+[engage](engage-Data-Frame)| Generated from EMA_Context_Engaged.csv, presumably one row per engagement with the EMA (?)
+[notify](notify-Data-Frame)| Generated from EMA_Context_Notified.csv
+[plan](plan-Data-Frame)| Generated from Structured_Planning_Response and Unstructured_Planning_Response
