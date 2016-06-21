@@ -12,3 +12,6 @@ This is a space to record questions and answers about the structure of the data,
 * What constitutes a single "engagement" with the EMA?
 
 * How are rows populated in EMA_Context_Engaged? Is it possible that some engagements with the EMA have no associated rows in this table? 
+
+* How can we interpret interaction_count (in [[EMA_Context_Engaged|Table-EMA_Context_Engaged]]), interaction.count (in [[engage|engage-Data-Frame]]), and interaction.count (in [[daily|daily-Data-Frame]])? There are rows in [[engage|engage-Data-Frame]] for which interaction.count is 0, which implies that an "interaction" is different from an "engagement".
+  > BGL: daily$interaction.count is the sum of engage$interaction.count for each user-ema.date combination. 
