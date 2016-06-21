@@ -106,7 +106,7 @@ Table with one row per user-day combination (day in study)
 |enabler.other||
 |energetic||
 |urge||
-|interaction.count||
+|interaction.count| Populated from [engage](engage) by summing interaction_count for each user-ema.date combination.|
 |planning||
 |response||
 |device.utime||
