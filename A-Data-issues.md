@@ -40,11 +40,11 @@ What constitutes an "engagement" with the EMA? It seems that rows in EMA_Context
 |Scenario (records created in time order) | Number of engagements (up for debate) |
 |------------------------ | --------------------- |
 |Notifcation, 0 engagement records, responses | 1 |
-|Notification, engagement, responses | |
-|No notification, no responses | 0|
-|No notification, 0 engagements, responses | |
-|No notification, engagement, responses | |
-|Notifcation, responses, last engagement is after the last response | |
-|Engagement(s), notification, engagement(s), responses | |
-|Notification, engagement, 0 responses ||
-|||  
+|Notification, engagement(s), 0 responses | =number of engagements|
+|Notification, engagement(s), responses | =number of engagements|
+|Notifcation, engagement(s), responses, engagement(s) |= number of engagements before the final response (?) |
+|No notification, no responses | 0 |
+|No notification, 0 engagements, responses | 1|
+|No notification, engagement(s), responses | =number of engagements|
+|Engagement(s), notification, engagement(s), responses | =number of engagements|
+
