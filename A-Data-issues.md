@@ -33,18 +33,5 @@ These problems are mitigated in the (analysis data frames)[C-Analysis-data-frame
 
 HeartSteps app issues were prevalent on phones whose Android locale was set to any language other than some variant of English (e.g. Traditional Chinese). This resulted in both data loss and quality issues. Users associated with non-English locale are readily identified by the invalid timezone variable value "????????"; these subjects are excluded from all but the user-level analysis data frames.
 
-#### Defining "engagement"
 
-What constitutes an "engagement" with the EMA? It seems that rows in EMA_Context_Engage are created for interactions that occur after the initial EMA notification. Here are the possible scenarios for a given user-EMA combination:
-
-|Scenario (records created in time order) | Number of engagements (up for debate) |
-|------------------------ | --------------------- |
-|Notifcation, 0 engagement records, responses | 1 |
-|Notification, engagement(s), 0 responses | =number of engagements|
-|Notification, engagement(s), responses | =number of engagements|
-|Notifcation, engagement(s), responses, engagement(s) |= number of engagements before the final response (?) |
-|No notification, no responses | 0 |
-|No notification, 0 engagements, responses | 1|
-|No notification, engagement(s), responses | =number of engagements|
-|Engagement(s), notification, engagement(s), responses | =number of engagements|
 
