@@ -32,6 +32,3 @@ These problems are mitigated in the (analysis data frames)[C-Analysis-data-frame
 #### System locale
 
 HeartSteps app issues were prevalent on phones whose Android locale was set to any language other than some variant of English (e.g. Traditional Chinese). This resulted in both data loss and quality issues. Users associated with non-English locale are readily identified by the invalid timezone variable value "????????"; these subjects are excluded from all but the user-level analysis data frames.
-
-
-
