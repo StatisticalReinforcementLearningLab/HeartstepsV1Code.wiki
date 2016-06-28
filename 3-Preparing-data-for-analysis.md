@@ -1,4 +1,4 @@
-1. Ensure your system has [M+Box mounted](Mounting-box).
+1. Ensure your system has [M+Box mounted](1-Mounting-box).
 
 2. From the command line, navigate to your local copy of the heartstepsdata git repository.
 

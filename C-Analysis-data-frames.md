@@ -1,5 +1,4 @@
-Here we detail the data frames contained in the environment loaded by `analysis.RData`.
-`analysis.RData` is located in **MBox > HeartSteps > Data** and is constructed by running `workspace.analysis.R`.
+Here we list the data frames intended for analysis. These can be loaded into an interactive R session following the [data analysis instructions](5-Running-data-analysis).
 
 Data frame | Description
 --- | ---
