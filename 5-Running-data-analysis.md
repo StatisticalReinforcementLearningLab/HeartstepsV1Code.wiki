@@ -16,8 +16,8 @@ sys.var <- switch(Sys.info()["sysname"],
                                   mbox = "/Volumes/dav/HeartSteps/"),
                   "Linux" = list(locale = "en_US.UTF-8",
                                  mbox = "~/mbox/HeartSteps/"))
-sys.var$mbox.data <- paste(sys.var$mbox, "Data/", sep = "")
+sys.var$mbox.data <- paste0(sys.var$mbox, "Data/")
 Sys.setlocale("LC_ALL", sys.var$locale)
 Sys.setenv(TZ = "GMT")
-load(paste0(sys.var$mbox.data, "analysis.RData")
+load(paste0(sys.var$mbox.data, "analysis.RData"))
 ```
