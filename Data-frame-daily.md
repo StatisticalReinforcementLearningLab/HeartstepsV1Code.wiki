@@ -4,7 +4,7 @@ Table with one row per user-day combination (day in study)
 |------------- | ----------- |
 |user| user id|
 |study.date | calendar date (for each user, should have a date for each day the user was in the study)|
-|ema.utime | UTC timestamp for the selected/intended time of EMA notification on this study day. |
+|ema.utime | UTC timestamp for the EMA context (either the notification context, if available, or the context at the first engagement record). If no context is available, ema.utime is the time of intended/selected EMA notification.|
 |user.index| user number counting from 1 to the number included in the analysis (38). User ID may be different. |
 |intake.date| user intake date|
 |intake.utime| intake datetime in UTC |
@@ -35,7 +35,7 @@ Table with one row per user-day combination (day in study)
 |ltime| local datetime|
 |tz||
 |gmtoff||
-|notify|Indicator of whether the context information comes from the notification record or the first engagement record. (BGL: not sure)|
+|notify|Indicator of whether the context information comes from the notification record or the first engagement record.|
 |context.date||
 |context.utime||
 |context.year||
@@ -106,14 +106,14 @@ Table with one row per user-day combination (day in study)
 |enabler.other||
 |energetic||
 |urge||
-|interaction.count| Populated from [engage](engage-Data-Frame) by summing interaction.count for each user-ema.date combination. |
+|interaction.count| Populated from [engage](engage-Data-Frame) by summing interaction.count for each user-ema.date combination. Interpretation is suspect.|
 |planning| Type of planning, populated using responses to planning questions. Possible values: disconnected, no_planning, structured, unstructured|
 |response| Response to planning question|
-|device.utime| UTC timestamp of the latest time an app was opened before ema.utime (the intended EMA notification time)|
+|device.utime| UTC timestamp of the latest time an app was opened before ema.utime|
 |start.utime| identical to device.utime|
-|device.since| Hours between intended EMA notification time (ema.utime) and most recent phone usage (device.utime) |
+|device.since| Hours between ema.utime and most recent phone usage (device.utime) |
 |respond| Indicator of whether the user responded to at least one EMA/planning question.|
-|view||
-|connect||
-|jbsteps||
-|gfsteps
+|view| TRUE if the user responded to at least one EMA/planning question or there is a non-missing interaction.count.|
+|connect| Equal to (daily$notify OR daily$view OR daily$respond)  |
+|jbsteps| Number of jawbone steps for this user on this day.|
+|gfsteps| Number of google fit steps for this user on this day.|
