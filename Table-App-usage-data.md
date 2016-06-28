@@ -4,5 +4,5 @@ Variable | Description
 --- | ---
 App Name | Application name, stripped of any commas followed by whitespace
 Start Date/Time | Date-time string (yyyy-MM-dd HH:mm:ss) for the time at which use of the named application was started
-Duraction | Duration of use with time units
-Raw Duration(Seconds) | Duration of use in seconds
+Duration | Duration of use with time units
+Raw Duration | Duration of use in seconds
