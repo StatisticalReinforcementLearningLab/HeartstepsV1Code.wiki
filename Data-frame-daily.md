@@ -108,7 +108,7 @@ Table with one row per user-day combination (day in study)
 |urge||
 |interaction.count| Populated from [engage](engage-Data-Frame) by summing interaction.count for each user-ema.date combination. |
 |planning| Possible values: disconnected, no_planning, structured, unstructured|
-|response||
+|response| Response to planning question|
 |device.utime| UTC timestamp of the latest time an app was opened before ema.utime (the intended EMA notification time)|
 |start.utime| identical to device.utime|
 |device.since| Hours between intended EMA notification time (ema.utime) and most recent phone usage (device.utime) |
