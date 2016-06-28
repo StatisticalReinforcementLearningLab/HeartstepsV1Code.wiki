@@ -7,4 +7,4 @@
 source("LOCALPATH/init.R")
 load(paste0(sys.var$mbox.data, "analysis.RData")
 ```
-If you do not have a local copy, download the "Raw" file [init.R](heartstepsdata/init.R) to your working directory and use simply source("init.R").
+If you do not have a local copy, download the "Raw" file [init.R](../blob/master/init.R) to your working directory and use simply `source("init.R")`.
