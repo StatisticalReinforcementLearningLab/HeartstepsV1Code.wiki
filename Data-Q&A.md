@@ -3,4 +3,4 @@ This is a space to record questions and answers about the structure of the data,
 --
 ##EMA Data
 
-Questions that used to be here were converted to [issues](../../issues) (BGL).
+Questions that used to be here were converted to issues (BGL).
