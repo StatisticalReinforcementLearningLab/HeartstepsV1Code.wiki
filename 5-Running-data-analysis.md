@@ -7,4 +7,17 @@
 source("LOCALPATH/init.R")
 load(paste0(sys.var$mbox.data, "analysis.RData")
 ```
-If you do not have a local copy, download the "Raw" file [init.R](../blob/master/init.R) to your working directory and use simply `source("init.R")`.
+If you do not have a local copy, run:
+```R
+sys.var <- switch(Sys.info()["sysname"],
+                  "Windows" = list(locale = "English",
+                                   mbox = "Z:/HeartSteps/"),
+                  "Darwin" = list(locale = "en_US",
+                                  mbox = "/Volumes/dav/HeartSteps/"),
+                  "Linux" = list(locale = "en_US.UTF-8",
+                                 mbox = "~/mbox/HeartSteps/"))
+sys.var$mbox.data <- paste(sys.var$mbox, "Data/", sep = "")
+Sys.setlocale("LC_ALL", sys.var$locale)
+Sys.setenv(TZ = "GMT")
+load(paste0(sys.var$mbox.data, "analysis.RData")
+```
