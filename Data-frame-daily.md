@@ -46,7 +46,7 @@ Table with one row per user-day combination (day in study)
 |context.hour||
 |context.min||
 |context.sec||
-|planning.today||
+|planning.today| Type of planning, populated using EMA_Context_Notified. Not the same as daily$planning.|
 |recognized.activity||
 |front.end.application||
 |calendar||
@@ -107,7 +107,7 @@ Table with one row per user-day combination (day in study)
 |energetic||
 |urge||
 |interaction.count| Populated from [engage](engage-Data-Frame) by summing interaction.count for each user-ema.date combination. |
-|planning| Possible values: disconnected, no_planning, structured, unstructured|
+|planning| Type of planning, populated using responses to planning questions. Possible values: disconnected, no_planning, structured, unstructured|
 |response| Response to planning question|
 |device.utime| UTC timestamp of the latest time an app was opened before ema.utime (the intended EMA notification time)|
 |start.utime| identical to device.utime|
