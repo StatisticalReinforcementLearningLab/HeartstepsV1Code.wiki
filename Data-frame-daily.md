@@ -114,6 +114,6 @@ Table with one row per user-day combination (day in study)
 |device.since| Hours between ema.utime and most recent phone usage (device.utime) |
 |respond| Indicator of whether the user responded to at least one EMA/planning question.|
 |view| TRUE if the user responded to at least one EMA/planning question or there is a non-missing interaction.count.|
-|connect| Equal to (daily$notify OR daily$view OR daily$respond)  |
+|connect| Equal to (daily$notify OR daily$view OR daily$respond). FALSE indicates that there are 0 EMA_Context_Notified records, 0 planning responses, 0 EMA_Response records, and 0 EMA_Context_Engaged records  |
 |jbsteps| Number of jawbone steps for this user on this day.|
 |gfsteps| Number of google fit steps for this user on this day.|
