@@ -27,7 +27,7 @@ Access to HeartSteps data on the phone's storage was not synchronized via, for e
 - Administered planning status and EMA questions in [EMA_Context_Notified](Table-EMA_Context_Notified) (planning_today and ema_set_today, respectively). These two variables generally reflect the initial or previous status, rather than that of the current EMA.
 - Identifier intended to link between [Momentary_Decision](Table-Momentary_Decision) and [Response](Table-Response) (decisionID). This variable should be associated with a single, unique suggestion time slot and user. However a given value could be re-used into subsequent time slots of the user.
 - Each suggestion time slot is associated with prefetch data, generated 30 minutes ahead in the event that the user is not connected to the server at the time slot. In the presence of non-prefetch decision data in [Momentary_Decision](Table-Momentary_Decision), the prefetch data can generally be discarded. However in a small number of cases, the decision result carried out (as reflected in [Response](Table-Response)) represents the prefetch.
-These problems are mitigated in the (analysis data frames)[C-Analysis-data-frames], which are obtained through extensive processing of the source [CSV files](B-CSV-files).
+These problems are mitigated in the [analysis data frames](C-Analysis-data-frames), which are obtained through extensive processing of the source [CSV files](B-CSV-files).
 
 #### System locale
 

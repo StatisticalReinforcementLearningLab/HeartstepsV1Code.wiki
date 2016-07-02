@@ -15,7 +15,7 @@ Survey_Exit | exit | User answers to the exit interview questions; these re-admi
 
 #### HeartSteps
 
-These CSV files generally contain data captured by the HeartSteps app. Files are exported using Google App Engine tools, following the steps documented on the [exporting data](Table-Exporting-data) wiki page.
+These CSV files generally contain data captured by the HeartSteps app. Files are exported using Google App Engine tools, following the steps documented on the [exporting data](2-Exporting-data) wiki page.
 
 Table | Data frame | Description
 --- | --- | ---
